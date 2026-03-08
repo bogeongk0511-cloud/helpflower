@@ -63,7 +63,7 @@ const Banner = () => (
       <Flower size={120} />
     </div>
     <div className="relative z-10">
-      <h3 className="text-2xl font-bold mb-2 flex items-center gap-2">
+      <h3 className="text-xl md:text-2xl font-bold mb-2 flex items-center gap-2">
         <Sparkles className="text-yellow-300" />
         도움플라워 바로가기
       </h3>
@@ -110,7 +110,7 @@ const CopyButton = ({ text }: { text: string }) => {
 
 const TopPromoBanner = () => (
   <div className="w-full bg-white border-b border-rose-100 overflow-hidden">
-    <div className="max-w-4xl mx-auto relative h-48 md:h-56 flex items-center px-6">
+    <div className="max-w-4xl mx-auto relative min-h-[240px] md:h-56 flex items-center px-6 py-8 md:py-0">
       {/* Background Illustration Pattern */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <img 
@@ -139,7 +139,7 @@ const TopPromoBanner = () => (
           href="https://help-flower.kr/" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="bg-rose-500 hover:bg-rose-600 text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-rose-200 transition-all flex items-center gap-2 group"
+          className="bg-rose-500 hover:bg-rose-600 text-white px-6 py-3 md:px-8 md:py-4 rounded-2xl font-bold shadow-lg shadow-rose-200 transition-all flex items-center gap-2 group text-sm md:text-base"
         >
           도움플라워 구경하기
           <ChevronRight className="group-hover:translate-x-1 transition-transform" />
@@ -333,25 +333,26 @@ export default function App() {
 
       {/* Header */}
       <header className="bg-white border-b border-rose-100 sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-rose-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-rose-200">
-              <Flower size={24} />
+        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="w-8 h-8 md:w-10 md:h-10 bg-rose-500 rounded-lg md:rounded-xl flex items-center justify-center text-white shadow-lg shadow-rose-200">
+              <Flower size={20} className="md:w-6 md:h-6" />
             </div>
-            <h1 className="text-xl font-bold tracking-tight text-rose-600">도움플라워 <span className="text-gray-400 font-medium">타로 메시지</span></h1>
+            <h1 className="text-base md:text-xl font-bold tracking-tight text-rose-600">도움플라워 <span className="hidden min-[400px]:inline text-gray-400 font-medium">타로</span></h1>
           </div>
           <nav className="flex gap-1 bg-rose-50 p-1 rounded-xl">
             <button 
               onClick={() => { setActiveMenu('tarot'); setQuestion(''); setTarotResult(null); setSajuResult(null); }}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeMenu === 'tarot' ? 'bg-white text-rose-600 shadow-sm' : 'text-rose-400 hover:text-rose-500'}`}
+              className={`px-3 md:px-4 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all ${activeMenu === 'tarot' ? 'bg-white text-rose-600 shadow-sm' : 'text-rose-400 hover:text-rose-500'}`}
             >
               질문&타로
             </button>
             <button 
               onClick={() => { setActiveMenu('saju'); setQuestion(''); setTarotResult(null); setSajuResult(null); }}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeMenu === 'saju' ? 'bg-white text-rose-600 shadow-sm' : 'text-rose-400 hover:text-rose-500'}`}
+              className={`px-3 md:px-4 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all ${activeMenu === 'saju' ? 'bg-white text-rose-600 shadow-sm' : 'text-rose-400 hover:text-rose-500'}`}
             >
-              사주로 보는 고민 해결 조언
+              <span className="sm:hidden">사주 조언</span>
+              <span className="hidden sm:inline">사주로 보는 고민 해결 조언</span>
             </button>
           </nav>
         </div>
@@ -359,7 +360,7 @@ export default function App() {
 
       <main className="max-w-4xl mx-auto px-4 py-8 pb-24">
         {/* Intro Section */}
-        <section className="mb-12 text-center">
+        <section className="mb-12 text-center px-2">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -367,10 +368,10 @@ export default function App() {
           >
             {activeMenu === 'tarot' ? <Sparkles size={24} /> : <MessageSquare size={24} />}
           </motion.div>
-          <h2 className="text-3xl font-extrabold mb-3 text-gray-800">
+          <h2 className="text-2xl md:text-3xl font-extrabold mb-3 text-gray-800">
             {activeMenu === 'tarot' ? '꽃 처방전 타로' : '사주로 보는 고민 해결 조언'}
           </h2>
-          <p className="text-gray-500 max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm md:text-base text-gray-500 max-w-lg mx-auto leading-relaxed">
             {activeMenu === 'tarot' 
               ? '궁금한 질문을 입력하고 타로 카드를 뽑아보세요. 당신에게 필요한 꽃과 조언을 전해드립니다.' 
               : '사주 정보를 입력하고 현재의 고민을 적어주세요. 사주 분석을 통한 맞춤 조언을 드립니다.'}
@@ -445,11 +446,11 @@ export default function App() {
           <div className="mb-6 flex items-center gap-3 bg-rose-50 p-3 rounded-2xl border border-rose-100">
             <button 
               onClick={() => setIsSelfGift(!isSelfGift)}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${isSelfGift ? 'bg-rose-500' : 'bg-gray-200'}`}
+              className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none ${isSelfGift ? 'bg-rose-500' : 'bg-gray-200'}`}
             >
               <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${isSelfGift ? 'translate-x-6' : 'translate-x-1'}`} />
             </button>
-            <span className="text-sm font-bold text-rose-700 flex items-center gap-1">
+            <span className="text-xs md:text-sm font-bold text-rose-700 flex items-center gap-1 leading-tight">
               <Heart size={14} className={isSelfGift ? 'fill-rose-500' : ''} />
               나에게 선물하기 (행운의 메시지 & 확언 모드)
             </span>
@@ -518,15 +519,15 @@ export default function App() {
                   <h4 className="text-xl font-bold text-gray-800 mb-1">오늘의 꽃 처방전</h4>
                   <p className="text-gray-500 text-sm mb-6">당신의 상황에 가장 잘 어울리는 추천 메뉴입니다. 버튼을 눌러 상세 내용을 확인해보세요.</p>
                   
-                  <div className="flex flex-wrap gap-2 mb-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
                     {tarotResult.flowerRecommendations.map((rec, idx) => (
                       <button
                         key={idx}
                         onClick={() => setSelectedFlowerIdx(idx)}
-                        className={`flex-1 min-w-[120px] px-4 py-3 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-md ${selectedFlowerIdx === idx ? 'bg-rose-500 text-white shadow-rose-200 scale-105' : 'bg-rose-50 text-rose-400 hover:bg-rose-100'}`}
+                        className={`px-4 py-3 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-md ${selectedFlowerIdx === idx ? 'bg-rose-500 text-white shadow-rose-200 scale-105' : 'bg-rose-50 text-rose-400 hover:bg-rose-100'}`}
                       >
                         <Flower size={18} />
-                        {rec.menu}
+                        <span className="truncate">{rec.menu}</span>
                       </button>
                     ))}
                   </div>
@@ -627,15 +628,15 @@ export default function App() {
                   <h4 className="text-xl font-bold text-gray-800 mb-1">추천 꽃 메뉴</h4>
                   <p className="text-gray-500 text-sm mb-6">이 상황에 가장 적합한 꽃 선물입니다. 버튼을 눌러 상세 내용을 확인해보세요.</p>
                   
-                  <div className="flex flex-wrap gap-2 mb-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
                     {sajuResult.flowerRecommendations.map((rec, idx) => (
                       <button
                         key={idx}
                         onClick={() => setSelectedFlowerIdx(idx)}
-                        className={`flex-1 min-w-[120px] px-4 py-3 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-md ${selectedFlowerIdx === idx ? 'bg-rose-500 text-white shadow-rose-200 scale-105' : 'bg-rose-50 text-rose-400 hover:bg-rose-100'}`}
+                        className={`px-4 py-3 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 shadow-md ${selectedFlowerIdx === idx ? 'bg-rose-500 text-white shadow-rose-200 scale-105' : 'bg-rose-50 text-rose-400 hover:bg-rose-100'}`}
                       >
                         <Flower size={18} />
-                        {rec.menu}
+                        <span className="truncate">{rec.menu}</span>
                       </button>
                     ))}
                   </div>
